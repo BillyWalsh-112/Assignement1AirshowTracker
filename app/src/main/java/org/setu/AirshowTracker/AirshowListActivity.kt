@@ -43,11 +43,15 @@ class AirshowListActivity : AppCompatActivity() {
         // Set up the adapter with edit/delete callbacks
         adapter = AirshowAdapter(
             airshows = AppData.airshows.findAll(),
-            onEdit = { airshow ->
-                editAirshow(airshow)
-            },
-            onDelete = { airshow ->
-                deleteAirshow(airshow)
+            listener = object : AirshowListener {
+                override fun onAirshowClick(airshow: Airshow) {
+                    editAirshow(airshow)
+                }
+
+                override fun onAirshowLongClick(airshow: Airshow): Boolean {
+                    deleteAirshow(airshow)
+                    return true
+                }
             }
         )
 // Connect the RecyclerView to the adapter

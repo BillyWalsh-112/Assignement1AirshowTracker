@@ -3,7 +3,6 @@ package org.setu.AirshowTracker
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.AirshowTracker.models.Airshow
@@ -12,8 +11,7 @@ import org.setu.AirshowTracker.models.Airshow
 // Binds a list of Airshow objects to the RecyclerView in the list screen
 class AirshowAdapter(
     private var airshows: List<Airshow>,
-    private val onEdit: (Airshow) -> Unit,
-    private val onDelete: (Airshow) -> Unit
+    private val listener: AirshowListener
 ) : RecyclerView.Adapter<AirshowAdapter.AirshowViewHolder>() {
 
 
@@ -39,11 +37,7 @@ class AirshowAdapter(
         val aircraftText: TextView =
             itemView.findViewById(R.id.aircraftText)
 
-        val editButton: Button =
-            itemView.findViewById(R.id.editButton)
 
-        val deleteButton: Button =
-            itemView.findViewById(R.id.deleteButton)
     }
     // Inflates the row layout (item_airshow.xml) and returns a new ViewHolder
     override fun onCreateViewHolder(
@@ -89,12 +83,12 @@ class AirshowAdapter(
             if (airshow.aircraft.isNotEmpty()) "Aircraft: ${airshow.aircraft}" else ""
 
         // Wire up Edit and Delete button taps to the callbacks
-        holder.editButton.setOnClickListener {
-            onEdit(airshow)
+        holder.itemView.setOnClickListener {
+            listener.onAirshowClick(airshow)
         }
 
-        holder.deleteButton.setOnClickListener {
-            onDelete(airshow)
+        holder.itemView.setOnLongClickListener {
+            listener.onAirshowLongClick(airshow)
         }
     }
     // Tells the RecyclerView how many rows to display
