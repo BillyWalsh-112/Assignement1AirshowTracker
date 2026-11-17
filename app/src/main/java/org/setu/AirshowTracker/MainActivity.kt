@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-
+import timber.log.Timber
 
 // Home screen — entry point with two buttons: View Airshows and Add Airshow
 class MainActivity : AppCompatActivity() {
@@ -15,6 +15,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()                                              // Draw behind system bars for full-screen look
         setContentView(R.layout.activity_main)
+        Timber.plant(Timber.DebugTree())
+        Timber.i("App started")
 
         // Push content below the status bar and above the nav bar
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

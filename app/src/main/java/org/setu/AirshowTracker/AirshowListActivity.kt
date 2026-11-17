@@ -9,6 +9,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.AirshowTracker.models.Airshow
 import androidx.appcompat.widget.SearchView
+import androidx.appcompat.app.AlertDialog
+import timber.log.Timber
 
 // Shows all airshows in a list with Edit/Delete buttons, plus search/filter
 class AirshowListActivity : AppCompatActivity() {
@@ -92,9 +94,7 @@ class AirshowListActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (::adapter.isInitialized) {
-            val list = AppData.airshows.findAll()
-            adapter.updateAirshows(list)
-            emptyState.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+            refreshList()
         }
     }
 
@@ -102,13 +102,33 @@ class AirshowListActivity : AppCompatActivity() {
     // Opens the Add/Edit screen in "edit mode" by passing the airshow ID
     private fun editAirshow(airshow: Airshow) {
         val intent = Intent(this, AddEditAirshowActivity::class.java)
+        Timber.d("Editing airshow id=${airshow.id}, title=${airshow.title}")
         intent.putExtra("id", airshow.id)
         startActivity(intent)
     }
-    // Deletes the airshow and refreshes the list
+    // Asks for confirmation, then deletes the airshow and refreshes the list
     private fun deleteAirshow(airshow: Airshow) {
-        AppData.airshows.delete(airshow.id)
-        adapter.updateAirshows(AppData.airshows.findAll())
+        AlertDialog.Builder(this)
+            .setTitle("Delete Airshow")
+            .setMessage("Delete \"${airshow.title}\"?")
+            .setPositiveButton("Delete") { _, _ ->
+                AppData.airshows.delete(airshow.id)
+                Timber.i("Deleted airshow id=${airshow.id}")
+                refreshList()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    // Reloads the list, keeping whatever is typed in the search box
+    private fun refreshList() {
+        val query = searchView.query?.toString()?.lowercase()?.trim() ?: ""
+        val all = AppData.airshows.findAll()
+        val list = if (query.isEmpty()) all else all.filter {
+            it.title.lowercase().contains(query) || it.location.lowercase().contains(query)
+        }
+        adapter.updateAirshows(list)
+        emptyState.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
     }
 
 }
