@@ -22,11 +22,25 @@ class AirshowListActivity : AppCompatActivity() {
     private lateinit var emptyAddButton: Button
 
     private lateinit var searchView: androidx.appcompat.widget.SearchView
+
+
+    // pops up the toolbar menu (contains Delete All)
+    override fun onCreateOptionsMenu(menu: android.view.Menu?): Boolean {
+        menuInflater.inflate(R.menu.menu_airshow_list, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
     // Handles the Up/Back arrow in the toolbar
     override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) {
-            finish()
-            return true
+        when (item.itemId) {
+            android.R.id.home -> {
+                finish()
+                return true
+            }
+            R.id.item_delete_all -> {
+                deleteAllAirshows()
+                return true
+            }
         }
         return super.onOptionsItemSelected(item)
     }
@@ -114,6 +128,25 @@ class AirshowListActivity : AppCompatActivity() {
             .setPositiveButton("Delete") { _, _ ->
                 AppData.airshows.delete(airshow.id)
                 Timber.i("Deleted airshow id=${airshow.id}")
+                refreshList()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    // Asks for confirmation, then deletes every airshow and refreshes the list
+    private fun deleteAllAirshows() {
+        if (AppData.airshows.findAll().isEmpty()) {
+            android.widget.Toast.makeText(this, "No airshows to delete", android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("Delete All Airshows")
+            .setMessage("Delete all ${AppData.airshows.findAll().size} airshows? This cannot be undone.")
+            .setPositiveButton("Delete All") { _, _ ->
+                AppData.airshows.deleteAll()
+                Timber.i("Deleted all airshows")
                 refreshList()
             }
             .setNegativeButton("Cancel", null)
