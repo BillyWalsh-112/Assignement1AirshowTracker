@@ -16,4 +16,6 @@ interface AirshowStore {
 
     // Returns a single airshow by its ID, or null if not found
     fun findOne(id: Long): Airshow?
+// added a delete all feature to delete every airshow in the store
+    fun deleteAll()
 }
