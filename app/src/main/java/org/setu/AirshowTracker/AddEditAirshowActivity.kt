@@ -206,7 +206,8 @@ class AddEditAirshowActivity : AppCompatActivity() {
                     location = location,
                     date = date,
                     theme = theme,
-                    aircraft = aircraft
+                    aircraft = aircraft,
+                    imageUri = selectedImageUri?.toString()
                 )
             )
             Timber.i("Updated airshow id=$editingId")
