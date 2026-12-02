@@ -13,7 +13,10 @@ import org.setu.AirshowTracker.models.Airshow
 import java.util.Calendar
 import java.util.Locale
 import timber.log.Timber
-
+import android.content.Intent
+import android.net.Uri
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
 
 // Handles both adding a new airshow and editing an existing one
 class AddEditAirshowActivity : AppCompatActivity() {
@@ -30,6 +33,8 @@ class AddEditAirshowActivity : AppCompatActivity() {
     // Holds the ID if editing an existing airshow, null if creating a new one
     private var editingId: Long? = null
 
+    private lateinit var imagePreview: ImageView
+    private var selectedImageUri: Uri? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +52,24 @@ class AddEditAirshowActivity : AppCompatActivity() {
         dateInput = findViewById(R.id.dateInput)
         themeInput = findViewById(R.id.themeInput)
         aircraftInput = findViewById(R.id.aircraftInput)
+
+        imagePreview = findViewById(R.id.imageViewAdd)
+
+        val imagePicker =
+            registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+                if (uri != null) {
+                    try {
+                        contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    } catch (_: SecurityException) { }
+                    selectedImageUri = uri
+                    imagePreview.setImageURI(uri)
+                    Timber.d("Image selected: $uri")
+                }
+            }
+
+        findViewById<Button>(R.id.imagePickButton).setOnClickListener {
+            imagePicker.launch(arrayOf("image/*"))
+        }
 
         val saveButton = findViewById<Button>(R.id.saveButton)
 
@@ -135,6 +158,11 @@ class AddEditAirshowActivity : AppCompatActivity() {
         dateInput.setText(airshow.date)
         themeInput.setText(airshow.theme)
         aircraftInput.setText(airshow.aircraft)
+
+        selectedImageUri = airshow.imageUri?.let { Uri.parse(it) }
+        if (selectedImageUri != null) {
+            imagePreview.setImageURI(selectedImageUri)
+        }
     }
 
 
@@ -162,7 +190,8 @@ class AddEditAirshowActivity : AppCompatActivity() {
                     location = location,
                     date = date,
                     theme = theme,
-                    aircraft = aircraft
+                    aircraft = aircraft,
+                    imageUri = selectedImageUri?.toString()
                 )
             )
             Timber.i("Created airshow: $title")
