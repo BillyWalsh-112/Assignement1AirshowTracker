@@ -12,6 +12,7 @@ import com.google.android.material.textfield.TextInputEditText
 import org.setu.AirshowTracker.models.Airshow
 import java.util.Calendar
 import java.util.Locale
+import timber.log.Timber
 
 
 // Handles both adding a new airshow and editing an existing one
@@ -164,6 +165,7 @@ class AddEditAirshowActivity : AppCompatActivity() {
                     aircraft = aircraft
                 )
             )
+            Timber.i("Created airshow: $title")
             Toast.makeText(this, "Airshow created", Toast.LENGTH_SHORT).show()
         } else {
             // Edit mode — update the existing airshow in the store
@@ -178,6 +180,7 @@ class AddEditAirshowActivity : AppCompatActivity() {
                     aircraft = aircraft
                 )
             )
+            Timber.i("Updated airshow id=$editingId")
             Toast.makeText(this, "Airshow updated", Toast.LENGTH_SHORT).show()
         }
         finish()

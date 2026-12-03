@@ -1,7 +1,7 @@
 package org.setu.AirshowTracker.models
 
 import java.util.concurrent.atomic.AtomicLong
-
+import timber.log.Timber
 
 class AirshowMemStore : AirshowStore {
 
@@ -21,6 +21,7 @@ class AirshowMemStore : AirshowStore {
     override fun create(airshow: Airshow) {
         airshow.id = lastId.incrementAndGet()
         airshows.add(airshow)
+        Timber.d("Store create: id=${airshow.id}")
     }
     // Finds an airshow by ID and updates its fields. Returns true if found.
     override fun update(airshow: Airshow): Boolean {
@@ -32,6 +33,7 @@ class AirshowMemStore : AirshowStore {
             found.date = airshow.date
             found.theme = airshow.theme
             found.aircraft = airshow.aircraft
+            Timber.d("Store update: id=${airshow.id}")
             true
         } else {
             false
@@ -42,6 +44,7 @@ class AirshowMemStore : AirshowStore {
         val found = findOne(id)
         return if (found != null) {
             airshows.remove(found)
+            Timber.d("Store delete: id=$id")
             true
         } else {
             false
