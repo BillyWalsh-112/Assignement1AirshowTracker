@@ -6,7 +6,8 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.AirshowTracker.models.Airshow
-
+import android.net.Uri
+import android.widget.ImageView
 
 // Binds a list of Airshow objects to the RecyclerView in the list screen
 class AirshowAdapter(
@@ -36,6 +37,9 @@ class AirshowAdapter(
 
         val aircraftText: TextView =
             itemView.findViewById(R.id.aircraftText)
+
+        val airshowImage: ImageView =
+            itemView.findViewById(R.id.airshowImage)
 
 
     }
@@ -81,6 +85,13 @@ class AirshowAdapter(
 
         holder.aircraftText.text =
             if (airshow.aircraft.isNotEmpty()) "Aircraft: ${airshow.aircraft}" else ""
+
+        val imageUri = airshow.imageUri?.let { Uri.parse(it) }
+        if (imageUri != null) {
+            holder.airshowImage.setImageURI(imageUri)
+        } else {
+            holder.airshowImage.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
 
         // Wire up Edit and Delete button taps to the callbacks
         holder.itemView.setOnClickListener {

@@ -8,5 +8,7 @@ data class Airshow(
     var location: String = "",
     var date: String = "",
     var theme: String = "",
-    var aircraft: String = ""
+    var aircraft: String = "",
+    var imageUri: String? = null
+
 )

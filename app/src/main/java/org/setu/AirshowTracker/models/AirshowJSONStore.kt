@@ -77,6 +77,7 @@ class AirshowJSONStore(private val file: File) : AirshowStore {
             found.date = airshow.date
             found.theme = airshow.theme
             found.aircraft = airshow.aircraft
+            found.imageUri = airshow.imageUri
             save()
             Timber.d("Store update: id=${airshow.id}")
             true
