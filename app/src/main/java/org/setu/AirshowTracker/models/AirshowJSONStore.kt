@@ -52,6 +52,13 @@ class AirshowJSONStore(private val file: File) : AirshowStore {
         return airshows
     }
 
+    // Removes every airshow and saves the now-empty list
+    override fun deleteAll() {
+        airshows.clear()
+        save()
+        Timber.i("Store deleteAll: all airshows removed")
+    }
+
     // Assigns a new unique ID, adds the airshow and saves
     override fun create(airshow: Airshow) {
         airshow.id = lastId.incrementAndGet()

@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">AirshowTracker</string>
     <string name="menu_cancel">Cancel</string>
+    <string name="menu_delete_all">Delete All</string>
 </resources>
