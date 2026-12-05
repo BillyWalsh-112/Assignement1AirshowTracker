@@ -61,6 +61,7 @@ class AirshowJSONStore(private val file: File) : AirshowStore {
 
     // Assigns a new unique ID, adds the airshow and saves
     override fun create(airshow: Airshow) {
+        airshow.validate()
         airshow.id = lastId.incrementAndGet()
         airshows.add(airshow)
         save()
@@ -69,6 +70,7 @@ class AirshowJSONStore(private val file: File) : AirshowStore {
 
     // Finds an airshow by ID, updates its fields and saves. Returns true if found.
     override fun update(airshow: Airshow): Boolean {
+        airshow.validate()
         val found = findOne(airshow.id)
         return if (found != null) {
             found.title = airshow.title
@@ -78,6 +80,8 @@ class AirshowJSONStore(private val file: File) : AirshowStore {
             found.theme = airshow.theme
             found.aircraft = airshow.aircraft
             found.imageUri = airshow.imageUri
+            found.lat = airshow.lat
+            found.lng = airshow.lng
             save()
             Timber.d("Store update: id=${airshow.id}")
             true
