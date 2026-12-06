@@ -36,6 +36,12 @@ class AddEditAirshowActivity : AppCompatActivity() {
     private lateinit var imagePreview: ImageView
     private var selectedImageUri: Uri? = null
 
+    private lateinit var latInput: TextInputEditText
+    private lateinit var lngInput: TextInputEditText
+
+    private var selectedLatitude: Double? = null
+    private var selectedLongitude: Double? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +58,8 @@ class AddEditAirshowActivity : AppCompatActivity() {
         dateInput = findViewById(R.id.dateInput)
         themeInput = findViewById(R.id.themeInput)
         aircraftInput = findViewById(R.id.aircraftInput)
+        latInput = findViewById(R.id.latInput)
+        lngInput = findViewById(R.id.lngInput)
 
         imagePreview = findViewById(R.id.imageViewAdd)
 
@@ -66,6 +74,31 @@ class AddEditAirshowActivity : AppCompatActivity() {
                     Timber.d("Image selected: $uri")
                 }
             }
+
+        // Opens the map and receives the chosen location back
+        val mapPicker =
+            registerForActivityResult(
+                ActivityResultContracts.StartActivityForResult()
+            ) { result ->
+                if (result.resultCode == RESULT_OK) {
+                    val data = result.data ?: return@registerForActivityResult
+                    selectedLatitude = data.getDoubleExtra("latitude", 0.0)
+                    selectedLongitude = data.getDoubleExtra("longitude", 0.0)
+
+                    selectedLatitude?.let {
+                        latInput.setText(it.toString())
+                    }
+
+                    selectedLongitude?.let {
+                        lngInput.setText(it.toString())
+                    }
+                }
+            }
+
+        findViewById<Button>(R.id.buttonLoc).setOnClickListener {
+            val intent = Intent(this, MapPickerActivity::class.java)
+            mapPicker.launch(intent)
+        }
 
         findViewById<Button>(R.id.imagePickButton).setOnClickListener {
             imagePicker.launch(arrayOf("image/*"))
@@ -158,6 +191,8 @@ class AddEditAirshowActivity : AppCompatActivity() {
         dateInput.setText(airshow.date)
         themeInput.setText(airshow.theme)
         aircraftInput.setText(airshow.aircraft)
+        latInput.setText(airshow.lat.toString())
+        lngInput.setText(airshow.lng.toString())
 
         selectedImageUri = airshow.imageUri?.let { Uri.parse(it) }
         if (selectedImageUri != null) {
@@ -174,44 +209,57 @@ class AddEditAirshowActivity : AppCompatActivity() {
         val date = dateInput.text.toString().trim()
         val theme = themeInput.text.toString().trim()
         val aircraft = aircraftInput.text.toString().trim()
+        val lat = latInput.text.toString().toDoubleOrNull() ?: 0.0
+        val lng = lngInput.text.toString().toDoubleOrNull() ?: 0.0
 
-        // Validate: title is required
+        // UI check: title is required
         if (title.isEmpty()) {
             titleInput.error = "Title is required"
             return
         }
 
-        if (editingId == null) {
-            // Create mode — add a new airshow to the store
-            AppData.airshows.create(
-                Airshow(
-                    title = title,
-                    description = description,
-                    location = location,
-                    date = date,
-                    theme = theme,
-                    aircraft = aircraft,
-                    imageUri = selectedImageUri?.toString()
+        try {
+            if (editingId == null) {
+                // Create mode — add a new airshow to the store
+                AppData.airshows.create(
+                    Airshow(
+                        title = title,
+                        description = description,
+                        location = location,
+                        date = date,
+                        theme = theme,
+                        aircraft = aircraft,
+                        imageUri = selectedImageUri?.toString(),
+                        lat = lat,
+                        lng = lng
+                    )
                 )
-            )
-            Timber.i("Created airshow: $title")
-            Toast.makeText(this, "Airshow created", Toast.LENGTH_SHORT).show()
-        } else {
-            // Edit mode — update the existing airshow in the store
-            AppData.airshows.update(
-                Airshow(
-                    id = editingId!!,
-                    title = title,
-                    description = description,
-                    location = location,
-                    date = date,
-                    theme = theme,
-                    aircraft = aircraft,
-                    imageUri = selectedImageUri?.toString()
+                Timber.i("Created airshow: $title")
+                Toast.makeText(this, "Airshow created", Toast.LENGTH_SHORT).show()
+            } else {
+                // Edit mode — update the existing airshow in the store
+                AppData.airshows.update(
+                    Airshow(
+                        id = editingId!!,
+                        title = title,
+                        description = description,
+                        location = location,
+                        date = date,
+                        theme = theme,
+                        aircraft = aircraft,
+                        imageUri = selectedImageUri?.toString(),
+                        lat = lat,
+                        lng = lng
+                    )
                 )
-            )
-            Timber.i("Updated airshow id=$editingId")
-            Toast.makeText(this, "Airshow updated", Toast.LENGTH_SHORT).show()
+                Timber.i("Updated airshow id=$editingId")
+                Toast.makeText(this, "Airshow updated", Toast.LENGTH_SHORT).show()
+            }
+        } catch (e: IllegalArgumentException) {
+            // Model validation failed — show the reason and stay on the screen
+            Timber.w("Validation failed: ${e.message}")
+            Toast.makeText(this, e.message ?: "Please check the entered values.", Toast.LENGTH_LONG).show()
+            return
         }
         finish()
     }

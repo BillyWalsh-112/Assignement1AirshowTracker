@@ -12,7 +12,7 @@ import androidx.appcompat.widget.SearchView
 import androidx.appcompat.app.AlertDialog
 import timber.log.Timber
 
-// Shows all airshows in a list with Edit/Delete buttons, plus search/filter
+// Shows all airshows in a list (tap to edit, long-press to delete), plus search/filter
 class AirshowListActivity : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
@@ -56,7 +56,7 @@ class AirshowListActivity : AppCompatActivity() {
 // Bind views
         recyclerView = findViewById(R.id.airshowsRecyclerView)
         searchView = findViewById(R.id.searchView)
-        // Set up the adapter with edit/delete callbacks
+        // Set up the adapter with a listener for tap and long-press
         adapter = AirshowAdapter(
             airshows = AppData.airshows.findAll(),
             listener = object : AirshowListener {
