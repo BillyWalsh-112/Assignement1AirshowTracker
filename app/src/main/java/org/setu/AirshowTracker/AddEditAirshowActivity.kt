@@ -39,6 +39,9 @@ class AddEditAirshowActivity : AppCompatActivity() {
     private lateinit var latInput: TextInputEditText
     private lateinit var lngInput: TextInputEditText
 
+    private var selectedLatitude: Double? = null
+    private var selectedLongitude: Double? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,6 +74,31 @@ class AddEditAirshowActivity : AppCompatActivity() {
                     Timber.d("Image selected: $uri")
                 }
             }
+
+        // Opens the map and receives the chosen location back
+        val mapPicker =
+            registerForActivityResult(
+                ActivityResultContracts.StartActivityForResult()
+            ) { result ->
+                if (result.resultCode == RESULT_OK) {
+                    val data = result.data ?: return@registerForActivityResult
+                    selectedLatitude = data.getDoubleExtra("latitude", 0.0)
+                    selectedLongitude = data.getDoubleExtra("longitude", 0.0)
+
+                    selectedLatitude?.let {
+                        latInput.setText(it.toString())
+                    }
+
+                    selectedLongitude?.let {
+                        lngInput.setText(it.toString())
+                    }
+                }
+            }
+
+        findViewById<Button>(R.id.buttonLoc).setOnClickListener {
+            val intent = Intent(this, MapPickerActivity::class.java)
+            mapPicker.launch(intent)
+        }
 
         findViewById<Button>(R.id.imagePickButton).setOnClickListener {
             imagePicker.launch(arrayOf("image/*"))
