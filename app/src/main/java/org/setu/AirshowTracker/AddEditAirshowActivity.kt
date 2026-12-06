@@ -97,6 +97,12 @@ class AddEditAirshowActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.buttonLoc).setOnClickListener {
             val intent = Intent(this, MapPickerActivity::class.java)
+            // If a location is already entered, open the map there instead of SETU
+            val lat = latInput.text.toString().toDoubleOrNull()
+            val lng = lngInput.text.toString().toDoubleOrNull()
+            if (lat != null && lng != null && (lat != 0.0 || lng != 0.0)) {
+                intent.putExtra("latitude", lat).putExtra("longitude", lng)
+            }
             mapPicker.launch(intent)
         }
 

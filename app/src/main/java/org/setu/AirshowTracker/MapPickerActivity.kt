@@ -2,6 +2,7 @@ package org.setu.AirshowTracker                                  // package name
 
 import android.app.Activity
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import org.osmdroid.config.Configuration
@@ -33,8 +34,20 @@ class MapPickerActivity : AppCompatActivity() {
 
         map.controller.setZoom(18.0)
         map.controller.setCenter(start)
-        setSelectedPoint(start)
         showExistingMarkers()
+
+        // Opened from the nav drawer: just show the airshows, no picking
+        if (intent.getBooleanExtra("viewOnly", false)) {
+            findViewById<Button>(R.id.confirmLocationButton).visibility = View.GONE
+            // Centre on the most recent airshow that has a location (stays at SETU if none)
+            AppData.airshows.findAll().lastOrNull { it.lat != 0.0 || it.lng != 0.0 }?.let {
+                map.controller.setZoom(12.0)
+                map.controller.setCenter(GeoPoint(it.lat, it.lng))
+            }
+            return
+        }
+
+        setSelectedPoint(start)
         val receiver = object : MapEventsReceiver {
             override fun singleTapConfirmedHelper(point: GeoPoint): Boolean {
                 setSelectedPoint(point)
@@ -88,6 +101,7 @@ class MapPickerActivity : AppCompatActivity() {
         val airshows = AppData.airshows.findAll()               // AppData.airshows
 
         airshows.forEach { airshow ->
+            if (airshow.lat == 0.0 && airshow.lng == 0.0) return@forEach   // skip airshows with no location
             val point = GeoPoint(
                 airshow.lat, // latitude                        // lat instead of x
                 airshow.lng  // longitude                       // lng instead of y
