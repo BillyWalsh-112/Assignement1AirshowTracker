@@ -7,11 +7,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import timber.log.Timber
+
 
 // Home screen — entry point with two buttons: View Airshows and Add Airshow
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()                                           // Show the splash screen while the app starts
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()                                              // Draw behind system bars for full-screen look
         setContentView(R.layout.activity_main)
