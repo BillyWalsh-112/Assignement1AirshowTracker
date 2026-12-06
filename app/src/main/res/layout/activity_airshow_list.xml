@@ -18,8 +18,8 @@
             android:id="@+id/toolbarList"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:title="All Airshows"
-            app:titleTextColor="#FFFFFF" />
+            app:title="@string/title_all_airshows"
+            app:titleTextColor="@color/white" />
 
         <androidx.appcompat.widget.SearchView
             android:id="@+id/searchView"
@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:background="@color/surface"
             app:iconifiedByDefault="false"
-            app:queryHint="Search by title or location..." />
+            app:queryHint="@string/hint_search" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -60,7 +60,7 @@
                 android:id="@+id/emptyText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="No airshows yet."
+                android:text="@string/empty_airshows"
                 android:textAlignment="center"
                 android:textColor="@color/secondaryText"
                 android:textSize="16sp" />
@@ -71,8 +71,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:backgroundTint="@color/colorAccent"
-                android:text="Add Airshow"
-                android:textColor="#FFFFFF" />
+                android:text="@string/title_add_airshow"
+                android:textColor="@color/white" />
         </LinearLayout>
     </FrameLayout>
 

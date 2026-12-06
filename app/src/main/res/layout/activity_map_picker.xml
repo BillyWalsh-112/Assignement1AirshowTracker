@@ -14,5 +14,8 @@
         android:id="@+id/confirmLocationButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Use This Location" />
+        android:layout_margin="12dp"
+        android:backgroundTint="@color/colorAccent"
+        android:textColor="@color/white"
+        android:text="@string/button_use_location" />
 </LinearLayout>

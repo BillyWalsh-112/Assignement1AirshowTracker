@@ -4,4 +4,26 @@
     <string name="menu_delete_all">Delete All</string>
     <string name="drawer_open">Open menu</string>
     <string name="drawer_close">Close menu</string>
+    <string name="home_title">Airshow Tracker</string>
+    <string name="title_add_airshow">Add Airshow</string>
+    <string name="title_all_airshows">All Airshows</string>
+    <string name="view_airshows">View Airshows</string>
+    <string name="nav_map">Map</string>
+    <string name="hint_search">Search by title or location...</string>
+    <string name="empty_airshows">No airshows yet.</string>
+    <string name="header_basics">BASICS</string>
+    <string name="header_location_date_theme">LOCATION, DATE &amp; THEME</string>
+    <string name="header_map_image">MAP &amp; IMAGE</string>
+    <string name="hint_title">Title (required)</string>
+    <string name="hint_description">Description</string>
+    <string name="hint_location">Location</string>
+    <string name="hint_date">Date</string>
+    <string name="hint_theme">Airshow Theme</string>
+    <string name="hint_aircraft">Aircraft</string>
+    <string name="hint_latitude">Latitude</string>
+    <string name="hint_longitude">Longitude</string>
+    <string name="button_pick_on_map">Pick on Map</string>
+    <string name="button_add_image">Add Image</string>
+    <string name="button_save_airshow">Save Airshow</string>
+    <string name="button_use_location">Use This Location</string>
 </resources>
