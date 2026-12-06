@@ -49,11 +49,11 @@ class AirshowListActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_airshow_list)
-// Set up the toolbar with an Up/Back arrow
+        // Set up the toolbar with an Up/Back arrow
         val toolbar = findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbarList)
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-// Bind views
+        // Bind views
         recyclerView = findViewById(R.id.airshowsRecyclerView)
         searchView = findViewById(R.id.searchView)
         // Set up the adapter with a listener for tap and long-press
@@ -70,13 +70,13 @@ class AirshowListActivity : AppCompatActivity() {
                 }
             }
         )
-// Connect the RecyclerView to the adapter
+        // Connect the RecyclerView to the adapter
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
-// Empty state shown when there are no airshows
+        // Empty state shown when there are no airshows
         emptyState = findViewById(R.id.emptyState)
         emptyAddButton = findViewById(R.id.emptyAddButton)
-// Add button in empty state opens the Add screen
+        // Add button in empty state opens the Add screen
         emptyAddButton.setOnClickListener {
             startActivity(Intent(this, AddEditAirshowActivity::class.java))
         }
@@ -87,7 +87,7 @@ class AirshowListActivity : AppCompatActivity() {
             override fun onQueryTextChange(newText: String?): Boolean {
                 val query = newText?.lowercase()?.trim() ?: ""
                 val all = AppData.airshows.findAll()
-// If query is empty, show all; otherwise filter
+                // If query is empty, show all; otherwise filter
                 val filtered = if (query.isEmpty()) {
                     all
                 } else {

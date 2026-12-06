@@ -66,7 +66,7 @@ class AirshowAdapter(
     ) {
 
         val airshow = airshows[position]
-// Set the main title with ID prefix
+        // Set the main title with ID prefix
         holder.titleText.text =
             "${airshow.id}: ${airshow.title}"
 
@@ -86,6 +86,7 @@ class AirshowAdapter(
         holder.aircraftText.text =
             if (airshow.aircraft.isNotEmpty()) "Aircraft: ${airshow.aircraft}" else ""
 
+        // Show the saved image, or a placeholder if there is none
         val imageUri = airshow.imageUri?.let { Uri.parse(it) }
         if (imageUri != null) {
             holder.airshowImage.setImageURI(imageUri)
@@ -93,7 +94,7 @@ class AirshowAdapter(
             holder.airshowImage.setImageResource(android.R.drawable.ic_menu_gallery)
         }
 
-        // Wire up Edit and Delete button taps to the callbacks
+        // Tap a card to edit, long-press to delete (handled by the listener)
         holder.itemView.setOnClickListener {
             listener.onAirshowClick(airshow)
         }

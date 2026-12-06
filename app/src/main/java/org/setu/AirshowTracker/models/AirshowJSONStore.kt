@@ -11,6 +11,7 @@ class AirshowJSONStore(private val file: File) : AirshowStore {
 
     // Holds all airshows in memory
     private val airshows = ArrayList<Airshow>()
+    // Counter used to give each new airshow a unique ID
     private val lastId = AtomicLong(0L)
 
     // Gson converts the list to/from JSON text
@@ -27,6 +28,7 @@ class AirshowJSONStore(private val file: File) : AirshowStore {
     private fun load() {
         if (!file.exists()) return
 
+        // TypeToken tells Gson the JSON is a list of Airshow objects (not just a plain list)
         val type = object : TypeToken<ArrayList<Airshow>>() {}.type
 
         val loaded: ArrayList<Airshow> =

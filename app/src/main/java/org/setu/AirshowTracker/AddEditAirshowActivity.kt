@@ -63,10 +63,12 @@ class AddEditAirshowActivity : AppCompatActivity() {
 
         imagePreview = findViewById(R.id.imageViewAdd)
 
+        // Opens the phone's file picker so the user can choose an image
         val imagePicker =
             registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
                 if (uri != null) {
                     try {
+                        // Keep permission to read this image after the app restarts
                         contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     } catch (_: SecurityException) { }
                     selectedImageUri = uri

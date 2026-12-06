@@ -48,6 +48,7 @@ class MapPickerActivity : AppCompatActivity() {
         }
 
         setSelectedPoint(start)
+        // Listens for taps on the map and moves the pin to the tapped point
         val receiver = object : MapEventsReceiver {
             override fun singleTapConfirmedHelper(point: GeoPoint): Boolean {
                 setSelectedPoint(point)
@@ -61,6 +62,7 @@ class MapPickerActivity : AppCompatActivity() {
         }
         map.overlays.add(MapEventsOverlay(receiver))
 
+        // Sends the chosen location back to the Add/Edit screen and closes the map
         findViewById<Button>(R.id.confirmLocationButton).setOnClickListener {
             val point = selectedPoint ?: return@setOnClickListener
             val result = intent
@@ -72,6 +74,7 @@ class MapPickerActivity : AppCompatActivity() {
         }
     }
 
+    // Places (or moves) the single "Selected location" pin
     private fun setSelectedPoint(point: GeoPoint) {
         selectedPoint = point
 
@@ -87,6 +90,7 @@ class MapPickerActivity : AppCompatActivity() {
         map.invalidate()
     }
 
+    // Resume/pause the map with the screen to save battery and data
     override fun onResume() {
         super.onResume()
         map.onResume()
@@ -97,6 +101,7 @@ class MapPickerActivity : AppCompatActivity() {
         super.onPause()
     }
 
+    // Adds a pin for every saved airshow that has a location
     private fun showExistingMarkers() {
         val airshows = AppData.airshows.findAll()               // AppData.airshows
 
