@@ -3,13 +3,13 @@
     <item
         android:id="@+id/nav_add"
         android:icon="@android:drawable/ic_menu_add"
-        android:title="Add Airshow" />
+        android:title="@string/title_add_airshow" />
     <item
         android:id="@+id/nav_list"
         android:icon="@android:drawable/ic_menu_agenda"
-        android:title="View Airshows" />
+        android:title="@string/view_airshows" />
     <item
         android:id="@+id/nav_map"
         android:icon="@android:drawable/ic_menu_mapmode"
-        android:title="Map" />
+        android:title="@string/nav_map" />
 </menu>
