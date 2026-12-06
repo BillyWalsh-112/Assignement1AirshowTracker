@@ -5,4 +5,7 @@
     <color name="colorPrimary">#3F51B5</color>
     <color name="colorPrimaryDark">#303F9F</color>
     <color name="colorAccent">#3F51B5</color>
+    <color name="screenBackground">#F5F5F7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="secondaryText">#888888</color>
 </resources>
